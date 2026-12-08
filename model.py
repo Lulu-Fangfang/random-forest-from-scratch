@@ -16,16 +16,8 @@ def impurity(labels):
     labels = np.asarray(labels)
     
     value ,counts = np.unique(labels, return_counts = True)
-    mix_ratio = 0
-    if len(value) == 1:
-        return mix_ratio
-    elif len(value) == 2:
-
-        mix_ratio = counts[1] / np.sum(counts)
-    else:
-        mix_ratio = np.sum(counts[1:]) / np.sum(counts)
-
-    return mix_ratio
+    probabilities = counts / labels.size
+    return float(1.0 - np.sum(probabilities ** 2))
 
 # Step 2 - split_dataset
 import numpy as np
@@ -39,8 +31,17 @@ def split_dataset(features, labels, feature_index, threshold):
 
     return features[left_index],labels[left_index], features[right_index], labels[right_index]
 
-# Step 3 - split_score (not yet solved)
-# TODO: implement
+# Step 3 - split_score
+def split_score(parent_labels, left_labels, right_labels):
+    # TODO: return a score where higher means the children are purer than the parent.
+    left_score = impurity(left_labels)
+    right_score = impurity(right_labels)
+    parent_score = impurity(parent_labels)
+    left_weight = len(left_labels)
+    right_weight = len(right_labels)
+    n = len(parent_labels)
+
+    return  parent_score - (left_weight/ n) * left_score - (right_weight / n) * right_score
 
 # Step 4 - best_split (not yet solved)
 # TODO: implement
