@@ -27,8 +27,17 @@ def impurity(labels):
 
     return mix_ratio
 
-# Step 2 - split_dataset (not yet solved)
-# TODO: implement
+# Step 2 - split_dataset
+import numpy as np
+
+def split_dataset(features, labels, feature_index, threshold):
+    # TODO: partition rows into left (feature <= threshold) and right (feature > threshold)
+    features = np.asarray(features, dtype = float)
+    labels = np.asarray(labels, dtype = int)
+    left_index = np.flatnonzero(features[:, feature_index] <= threshold)
+    right_index = np.flatnonzero(features[:, feature_index] > threshold)
+
+    return features[left_index],labels[left_index], features[right_index], labels[right_index]
 
 # Step 3 - split_score (not yet solved)
 # TODO: implement
