@@ -43,8 +43,32 @@ def split_score(parent_labels, left_labels, right_labels):
 
     return  parent_score - (left_weight/ n) * left_score - (right_weight / n) * right_score
 
-# Step 4 - best_split (not yet solved)
-# TODO: implement
+# Step 4 - best_split
+import numpy as np
+
+def best_split(features, labels, feature_indices):
+    # TODO: search feature_indices for the (feature, threshold) that best improves purity.
+    best = {"feature_index": None, "threshold": None, "score": 0.0}
+
+    for feature_index in feature_indices:
+        values = np.unique(features[:, feature_index])
+
+        for low, high in zip(values[:-1], values[1:]):
+            threshold = (float(low) + float(high)) / 2.0
+            _, left_labels, _, right_labels = split_dataset(
+                features, labels, feature_index, threshold
+            )
+
+            if len(left_labels) == 0 or len(right_labels) == 0:
+                continue
+            score = split_score(labels, left_labels, right_labels)
+            if score > best["score"]:
+                best = {
+                    "feature_index": int(feature_index),
+                    "threshold": threshold,
+                    "score": float(score),
+                }
+    return best
 
 # Step 5 - should_stop (not yet solved)
 # TODO: implement
