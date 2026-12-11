@@ -201,8 +201,17 @@ def train_forest(features, labels, num_trees=10, max_depth=10, min_samples_split
         forest.append({"tree": tree, "feature_indices":indices})
     return forest
 
-# Step 13 - combine_predictions (not yet solved)
-# TODO: implement
+# Step 13 - combine_predictions
+def combine_predictions(tree_predictions):
+    # TODO: aggregate the per-tree predictions of an ensemble into one prediction per example.
+    n = tree_predictions.shape[1]
+    predictions = np.empty(n, dtype = int)
+
+    for i in range(n):
+        votes = tree_predictions[:, i]
+        labels, counts = np.unique(votes, return_counts=True)
+        predictions[i] = labels[np.argmax(counts)]
+    return predictions
 
 # Step 14 - predict_forest (not yet solved)
 # TODO: implement
