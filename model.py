@@ -163,8 +163,12 @@ def predict_tree(tree, features):
     predictions = [predict_example_tree(tree, row) for row in features]
     return np.array(predictions, dtype = int)
 
-# Step 10 - bootstrap_sample (not yet solved)
-# TODO: implement
+# Step 10 - bootstrap_sample
+def bootstrap_sample(features, labels, rng):
+    # TODO: draw a bootstrap sample of rows (with replacement) using rng.
+    n = features.shape[0]
+    indices = rng.choice(n, size = n, replace=True)
+    return features[indices], labels[indices]
 
 # Step 11 - feature_subset (not yet solved)
 # TODO: implement
