@@ -170,8 +170,14 @@ def bootstrap_sample(features, labels, rng):
     indices = rng.choice(n, size = n, replace=True)
     return features[indices], labels[indices]
 
-# Step 11 - feature_subset (not yet solved)
-# TODO: implement
+# Step 11 - feature_subset
+import numpy as np
+
+def feature_subset(num_features, num_to_pick, rng):
+    # TODO: return num_to_pick distinct random feature indices from range(num_features) using rng.
+    if not 1 <= num_to_pick <= num_features:
+        raise ValueError("num_to_pick 需要在1 到 num_features 之间")
+    return rng.choice(num_features, size = num_to_pick, replace = False)
 
 # Step 12 - train_forest (not yet solved)
 # TODO: implement
